@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo digital de antiguidades exclusivas — peças raras com história e alma. Demonstre seu interesse em segundos.">
+  <title>Antiquário — Relíquias com História</title>
+  <style>
+    /* ============================================
+       DESIGN SYSTEM — Glassmorphism Vintage
+       Paleta: 06-WIREFRAME_IDEAS.md
+       ============================================ */
+
+    :root {
+      /* Cores Primárias */
+      --bg-deep: #0d0d0d;
+      --bg-mid: #1a1a1a;
+      --bg-surface: #222222;
+      --gold: #d4af37;
+      --gold-soft: #c5a059;
+      --gold-glow: rgba(212, 175, 55, 0.25);
+      --gold-border: rgba(212, 175, 55, 0.35);
+
+      /* Texto */
+      --text-primary: #f5f0e8;
+      --text-secondary: #b8a88a;
+      --text-muted: #7a6e5d;
+
+      /* Glass */
+      --glass-bg: rgba(30, 28, 25, 0.65);
+      --glass-border: rgba(245, 240, 232, 0.08);
+      --glass-blur: 16px;
+
+      /* Status */
+      --vendido-bg: rgba(180, 40, 40, 0.35);
+      --vendido-border: rgba(220, 80, 80, 0.4);
+      --sucesso-green: #5cb85c;
+
+      /* Espaçamento */
+      --radius: 16px;
+      --radius-sm: 10px;
+      --transition: 0.3s ease;
+    }
+
+    /* ============================================
+       RESET & BASE
+       ============================================ */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif;
+      background: linear-gradient(168deg, var(--bg-mid) 0%, var(--bg-deep) 40%, #0a0908 100%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Textura sutil de fundo — papel envelhecido */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(212, 175, 55, 0.03) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(139, 90, 43, 0.04) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ============================================
+       TIPOGRAFIA — Serif + Sans-Serif
+       Offline-First: fontes do sistema
+       ============================================ */
+    h1, h2, h3 {
+      font-family: Georgia, 'Times New Roman', 'Palatino Linotype', serif;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    /* ============================================
+       HEADER
+       ============================================ */
+    .header {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 3rem 1.5rem 2rem;
+    }
+
+    .header__logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .header__icon {
+      width: 36px;
+      height: 36px;
+      color: var(--gold);
+      opacity: 0.85;
+    }
+
+    .header__title {
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: var(--text-primary);
+      text-shadow: 0 2px 20px rgba(212, 175, 55, 0.15);
+    }
+
+    .header__subtitle {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
+      letter-spacing: 0.04em;
+    }
+
+    .header__divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 1.5rem auto 0;
+    }
+
+    /* ============================================
+       CATÁLOGO — GRID
+       ============================================ */
+    .catalogo {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem 4rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.75rem;
+    }
+
+    /* ============================================
+       CARD — Peça do Antiquário
+       ============================================ */
+    .card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      cursor: default;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5), 0 0 40px var(--gold-glow);
+      border-color: var(--gold-border);
+    }
+
+    .card__img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--bg-deep);
+    }
+
+    .card__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+      display: block;
+    }
+
+    .card:hover .card__img {
+      transform: scale(1.06);
+    }
+
+    /* Badge de Status */
+    .card__badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 0.3rem 0.85rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .card__badge--disponivel {
+      background: rgba(92, 184, 92, 0.2);
+      border: 1px solid rgba(92, 184, 92, 0.4);
+      color: #8fd98f;
+    }
+
+    .card__badge--vendido {
+      background: var(--vendido-bg);
+      border: 1px solid var(--vendido-border);
+      color: #e87070;
+    }
+
+    .card__body {
+      padding: 1.25rem 1.5rem 1.5rem;
+    }
+
+    .card__nome {
+      font-size: 1.15rem;
+      color: var(--text-primary);
+      margin-bottom: 0.4rem;
+      line-height: 1.3;
+    }
+
+    .card__desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .card__preco {
+      font-family: Georgia, serif;
+      font-size: 1.35rem;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    /* ============================================
+       BOTÃO — "Tenho Interesse"
+       ============================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.4rem;
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(197, 160, 89, 0.06));
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+      min-height: 44px; /* WCAG — toque generoso */
+      min-width: 44px;
+    }
+
+    .btn:hover, .btn:focus-visible {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(197, 160, 89, 0.15));
+      box-shadow: 0 0 20px var(--gold-glow);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn--disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .btn__icon {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Overlay de vendido na imagem */
+    .card--vendido .card__img {
+      filter: grayscale(0.6) brightness(0.7);
+    }
+
+    .card--vendido .card__img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 9, 8, 0.35);
+    }
+
+    /* ============================================
+       MODAL — Formulário de Interesse
+       ============================================ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      padding: 1.25rem;
+    }
+
+    .modal-overlay--active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      width: 100%;
+      max-width: 440px;
+      padding: 2rem;
+      transform: translateY(20px) scale(0.97);
+      transition: transform 0.35s ease;
+      position: relative;
+    }
+
+    .modal-overlay--active .modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal__close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--glass-border);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition);
+    }
+
+    .modal__close:hover, .modal__close:focus-visible {
+      border-color: var(--gold-border);
+      color: var(--gold);
+      outline: none;
+    }
+
+    .modal__peca-nome {
+      font-size: 1rem;
+      color: var(--gold-soft);
+      margin-bottom: 0.25rem;
+    }
+
+    .modal__title {
+      font-size: 1.5rem;
+      color: var(--text-primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .form__group {
+      margin-bottom: 1.15rem;
+    }
+
+    .form__label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .form__input, .form__textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: rgba(245, 240, 232, 0.04);
+      border: 1px solid rgba(245, 240, 232, 0.1);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      min-height: 44px;
+    }
+
+    .form__input:focus, .form__textarea:focus {
+      outline: none;
+      border-color: var(--gold-border);
+      box-shadow: 0 0 0 3px var(--gold-glow);
+    }
+
+    .form__input::placeholder, .form__textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .form__textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .form__error {
+      font-size: 0.78rem;
+      color: #e87070;
+      margin-top: 0.3rem;
+      display: none;
+    }
+
+    .form__group--error .form__input {
+      border-color: rgba(220, 80, 80, 0.5);
+    }
+
+    .form__group--error .form__error {
+      display: block;
+    }
+
+    .form__submit {
+      width: 100%;
+      padding: 0.85rem;
+      margin-top: 0.5rem;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-soft) 100%);
+      color: var(--bg-deep);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: all var(--transition);
+      min-height: 48px;
+    }
+
+    .form__submit:hover {
+      box-shadow: 0 4px 24px rgba(212, 175, 55, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .form__submit:active {
+      transform: translateY(0);
+    }
+
+    /* ============================================
+       TELA DE SUCESSO — Selo animado
+       ============================================ */
+    .sucesso {
+      text-align: center;
+      padding: 1rem 0;
+    }
+
+    .sucesso__icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .sucesso__check {
+      stroke: var(--gold);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      stroke-dasharray: 60;
+      stroke-dashoffset: 60;
+      animation: drawCheck 0.6s 0.3s ease forwards;
+    }
+
+    .sucesso__circle {
+      stroke: var(--gold);
+      stroke-width: 2;
+      fill: none;
+      stroke-dasharray: 200;
+      stroke-dashoffset: 200;
+      animation: drawCircle 0.5s ease forwards;
+    }
+
+    @keyframes drawCircle {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes drawCheck {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .sucesso__title {
+      font-size: 1.3rem;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .sucesso__msg {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ============================================
+       PAINEL ADMIN — Login
+       ============================================ */
+    .admin-toggle {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 50;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition);
+    }
+
+    .admin-toggle:hover {
+      border-color: var(--gold-border);
+      color: var(--gold);
+      box-shadow: 0 0 20px var(--gold-glow);
+    }
+
+    .admin-toggle__icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Admin Modal */
+    .admin-panel {
+      display: none;
+    }
+
+    .admin-panel--active {
+      display: block;
+    }
+
+    .admin__section {
+      padding: 2rem 1.25rem 4rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .admin__title {
+      text-align: center;
+      font-size: 1.5rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .admin__subtitle {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .admin__peca {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(var(--glass-blur));
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .admin__peca-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .admin__peca-nome {
+      font-size: 1.05rem;
+      color: var(--text-primary);
+    }
+
+    .admin__status-btn {
+      padding: 0.45rem 1rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all var(--transition);
+      min-height: 36px;
+    }
+
+    .admin__status-btn--disponivel {
+      background: rgba(92, 184, 92, 0.15);
+      border: 1px solid rgba(92, 184, 92, 0.35);
+      color: #8fd98f;
+    }
+
+    .admin__status-btn--disponivel:hover {
+      background: var(--vendido-bg);
+      border-color: var(--vendido-border);
+      color: #e87070;
+    }
+
+    .admin__status-btn--vendido {
+      background: var(--vendido-bg);
+      border: 1px solid var(--vendido-border);
+      color: #e87070;
+    }
+
+    .admin__status-btn--vendido:hover {
+      background: rgba(92, 184, 92, 0.15);
+      border-color: rgba(92, 184, 92, 0.35);
+      color: #8fd98f;
+    }
+
+    .admin__lead {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--glass-border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.3rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    .admin__lead:last-child {
+      border-bottom: none;
+    }
+
+    .admin__lead-label {
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .admin__lead-value {
+      color: var(--text-primary);
+    }
+
+    .admin__lead-msg {
+      grid-column: 1 / -1;
+      color: var(--text-secondary);
+      font-style: italic;
+    }
+
+    .admin__no-leads {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .admin__back {
+      display: block;
+      margin: 2rem auto 0;
+      padding: 0.7rem 2rem;
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--gold);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all var(--transition);
+      min-height: 44px;
+    }
+
+    .admin__back:hover {
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .admin__export {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all var(--transition);
+      margin-bottom: 1.5rem;
+    }
+
+    .admin__export:hover {
+      border-color: var(--gold-border);
+      color: var(--gold);
+    }
+
+    /* ============================================
+       LOCALIZAÇÃO E AGENDAMENTO
+       ============================================ */
+    .localizacao {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto 4rem;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .localizacao__mapa {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      padding: 1.5rem;
+    }
+
+    .localizacao__mapa-iframe {
+      width: 100%;
+      height: 250px;
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      background: rgba(245, 240, 232, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .localizacao__endereco {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .localizacao__form-wrapper {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      padding: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .localizacao {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+    }
+
+    /* Admin Login Modal */
+    .admin-login__form {
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    /* ============================================
+       FOOTER
+       ============================================ */
+    .footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem 1.5rem 3rem;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .footer__text {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+
+    /* ============================================
+       UTILITIES & RESPONSIVE
+       ============================================ */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Mobile ≤ 480px */
+    @media (max-width: 480px) {
+      .catalogo {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+        gap: 1.25rem;
+      }
+
+      .header {
+        padding: 2rem 1rem 1.5rem;
+      }
+
+      .card__body {
+        padding: 1rem 1.15rem 1.25rem;
+      }
+
+      .card__footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .card__preco {
+        text-align: center;
+      }
+
+      .btn {
+        justify-content: center;
+      }
+
+      .modal {
+        padding: 1.5rem;
+      }
+    }
+
+    /* Tablet */
+    @media (min-width: 481px) and (max-width: 768px) {
+      .catalogo {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Focus visible para acessibilidade */
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    /* Reduzir animações para usuários que preferem */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================
+       HEADER
+       ============================ -->
+  <header class="header" role="banner">
+    <div class="header__logo">
+      <!-- SVG inline — Ícone de relíquia/coroa -->
+      <svg class="header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+      </svg>
+      <h1 class="header__title">Antiquário</h1>
+    </div>
+    <p class="header__subtitle">Relíquias com história e alma</p>
+    
+    <div style="margin-top: 1.5rem;">
+      <button id="btn-abrir-agendamento" class="btn" style="text-decoration: none; display: inline-flex;" type="button">
+        <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        Agendar Visita
+      </button>
+    </div>
+
+    <div class="header__divider" aria-hidden="true" style="margin-top: 2rem;"></div>
+  </header>
+
+  <!-- ============================
+       CATÁLOGO — Seção Principal
+       ============================ -->
+  <main id="catalogo-section">
+    <h2 class="sr-only">Catálogo de Antiguidades</h2>
+    <section class="catalogo" id="catalogo-grid" role="list" aria-label="Peças disponíveis">
+      <!-- Cards renderizados via JS -->
+    </section>
+  </main>
+
+  <!-- ============================
+       MODAL — Formulário de Interesse
+       ============================ -->
+  <div class="modal-overlay" id="modal-interesse" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <button class="modal__close" id="btn-modal-fechar" aria-label="Fechar formulário" type="button">&times;</button>
+
+      <!-- Formulário -->
+      <div id="form-container">
+        <p class="modal__peca-nome" id="modal-peca-nome"></p>
+        <h2 class="modal__title" id="modal-title">Tenho Interesse</h2>
+        <form id="form-interesse" novalidate>
+          <input type="hidden" id="form-peca-id" name="peca_id">
+          <div class="form__group" id="group-nome">
+            <label class="form__label" for="form-nome">Nome *</label>
+            <input class="form__input" type="text" id="form-nome" name="nome" placeholder="Seu nome completo" required autocomplete="name">
+            <p class="form__error" id="error-nome">Por favor, informe seu nome.</p>
+          </div>
+          <div class="form__group" id="group-whatsapp">
+            <label class="form__label" for="form-whatsapp">WhatsApp (com DDD) *</label>
+            <input class="form__input" type="tel" id="form-whatsapp" name="whatsapp" placeholder="11987654321" required inputmode="numeric" pattern="\d{10,11}" autocomplete="tel">
+            <p class="form__error" id="error-whatsapp">Informe um número válido com DDD (10 ou 11 dígitos).</p>
+          </div>
+          <div class="form__group">
+            <label class="form__label" for="form-mensagem">Mensagem <span style="opacity:0.5">(opcional)</span></label>
+            <textarea class="form__textarea" id="form-mensagem" name="mensagem" placeholder="Gostaria de saber mais sobre esta peça..."></textarea>
+          </div>
+          <button class="form__submit" type="submit" id="btn-enviar">Registrar Interesse</button>
+        </form>
+      </div>
+
+      <!-- Tela de Sucesso -->
+      <div id="sucesso-container" class="hidden">
+        <div class="sucesso">
+          <svg class="sucesso__icon" viewBox="0 0 72 72" aria-hidden="true">
+            <circle class="sucesso__circle" cx="36" cy="36" r="32"/>
+            <polyline class="sucesso__check" points="22,38 32,48 50,26"/>
+          </svg>
+          <h2 class="sucesso__title">Interesse Registrado!</h2>
+          <p class="sucesso__msg">Entraremos em contato via WhatsApp em breve.<br>Obrigado pelo seu interesse nesta relíquia.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================
+       MODAL — LOCALIZAÇÃO E AGENDAMENTO
+       ============================ -->
+  <div class="modal-overlay" id="modal-agendamento" role="dialog" aria-modal="true" aria-labelledby="modal-agendamento-title">
+    <div class="modal" style="max-width: 900px; padding: 1.5rem;">
+      <button class="modal__close" id="btn-modal-agendamento-fechar" aria-label="Fechar" type="button">&times;</button>
+      <section class="localizacao" id="localizacao-section" aria-label="Localização e Agendamento" style="margin-bottom: 0;">
+        <div class="localizacao__mapa">
+          <h2 class="modal__title" style="margin-bottom: 1.25rem; font-size: 1.3rem;">Nossa Loja</h2>
+          <!-- Fake map for demonstration since it's an MVP -->
+          <div class="localizacao__mapa-iframe">
+            <span style="color:var(--text-muted); font-size:0.9rem;">📍 Mapa Interativo (Mock)</span>
+          </div>
+          <p class="localizacao__endereco">
+            <strong style="color:var(--text-primary);">Antiquário Relíquias</strong><br>
+            Rua da História, 1889 - Centro Histórico<br>
+            Horário: Segunda a Sábado, 08:00 às 18:00
+          </p>
+        </div>
+        
+        <div class="localizacao__form-wrapper">
+          <h2 class="modal__title" id="modal-agendamento-title" style="margin-bottom: 1.25rem; font-size: 1.3rem;">Agendar Visita</h2>
+          <form id="form-agendar" novalidate>
+            <div class="form__group" id="group-agendar-nome">
+              <label class="form__label" for="form-agendar-nome">Nome *</label>
+              <input class="form__input" type="text" id="form-agendar-nome" name="nome" placeholder="Seu nome completo" required>
+              <p class="form__error" id="error-agendar-nome">Por favor, informe seu nome.</p>
+            </div>
+            <div class="form__group" id="group-agendar-whatsapp">
+              <label class="form__label" for="form-agendar-whatsapp">WhatsApp (com DDD) *</label>
+              <input class="form__input" type="tel" id="form-agendar-whatsapp" name="whatsapp" placeholder="11987654321" required pattern="\d{10,11}">
+              <p class="form__error" id="error-agendar-whatsapp">Informe um número válido com DDD.</p>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div class="form__group" id="group-agendar-data">
+                <label class="form__label" for="form-agendar-data">Data *</label>
+                <input class="form__input" type="date" id="form-agendar-data" name="data_visita" required>
+                <p class="form__error" id="error-agendar-data">Data inválida (não abrimos aos domingos).</p>
+              </div>
+              <div class="form__group" id="group-agendar-hora">
+                <label class="form__label" for="form-agendar-hora">Horário *</label>
+                <input class="form__input" type="time" id="form-agendar-hora" name="hora_visita" min="08:00" max="18:00" required>
+                <p class="form__error" id="error-agendar-hora">Horário inválido (08:00 às 18:00).</p>
+              </div>
+            </div>
+            <button class="form__submit" type="submit" id="btn-agendar">Confirmar Agendamento</button>
+          </form>
+          <!-- Tela de Sucesso de Agendamento (oculta) -->
+          <div id="sucesso-agendamento-container" class="hidden" style="text-align:center; padding: 2rem 0;">
+            <div class="sucesso">
+              <svg class="sucesso__icon" viewBox="0 0 72 72" aria-hidden="true">
+                <circle class="sucesso__circle" cx="36" cy="36" r="32"/>
+                <polyline class="sucesso__check" points="22,38 32,48 50,26"/>
+              </svg>
+              <h2 class="sucesso__title" style="font-size: 1.2rem;">Visita Agendada!</h2>
+              <p class="sucesso__msg">Te esperamos no nosso antiquário.<br>Obrigado!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ============================
+       ADMIN — Login & Painel
+       ============================ -->
+  <!-- Login Modal -->
+  <div class="modal-overlay" id="modal-admin-login" role="dialog" aria-modal="true" aria-labelledby="admin-login-title">
+    <div class="modal">
+      <button class="modal__close" id="btn-admin-login-fechar" aria-label="Fechar login" type="button">&times;</button>
+      <h2 class="modal__title" id="admin-login-title">Painel Administrativo</h2>
+      <form class="admin-login__form" id="form-admin-login" novalidate>
+        <div class="form__group" id="group-admin-token">
+          <label class="form__label" for="admin-token-input">Token de Acesso</label>
+          <input class="form__input" type="password" id="admin-token-input" placeholder="Digite o token de administrador" required>
+          <p class="form__error" id="error-admin-token">Token inválido.</p>
+        </div>
+        <button class="form__submit" type="submit">Entrar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Painel Admin (seção oculta) -->
+  <section class="admin-panel" id="admin-panel" aria-label="Painel de gerenciamento">
+    <div class="admin__section">
+      <h2 class="admin__title">Painel da Dona Helena</h2>
+      <p class="admin__subtitle">Gerencie suas peças e leads de clientes interessados</p>
+      <button class="admin__export" id="btn-export-csv" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        Exportar CSV
+      </button>
+      <div id="admin-pecas-list">
+        <!-- Renderizado via JS -->
+      </div>
+      <button class="admin__back" id="btn-admin-voltar" type="button">← Voltar ao Catálogo</button>
+    </div>
+  </section>
+
+  <!-- Botão Admin (fixo, canto inferior direito) -->
+  <button class="admin-toggle" id="btn-admin-toggle" type="button" aria-label="Abrir painel administrativo">
+    <svg class="admin-toggle__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+    </svg>
+  </button>
+
+  <!-- ============================
+       FOOTER
+       ============================ -->
+  <footer class="footer" role="contentinfo">
+    <p class="footer__text">© 2026 Antiquário — Peças únicas com história. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- ============================
+       JAVASCRIPT — Lógica Vanilla + Fetch API
+       ============================================ -->
+  <script>
+    /* ============================================
+       MOCK DATA (Fase 4 — Prototype Fallback)
+       ============================================ */
+    const MOCK_PECAS = [
+      {
+        id: 1,
+        nome: 'Relógio de Bolso em Ouro 18k (1889)',
+        descricao: 'Peça rara do final do século XIX com mecanismo suíço original e gravações artesanais na caixa. Um tesouro para colecionadores.',
+        preco: 4500.00,
+        imagem: 'static/images/relogio.png',
+        status: 'DISPONIVEL'
+      },
+      {
+        id: 2,
+        nome: 'Vitrola Victor Talking Machine (1915)',
+        descricao: 'Fonógrafo acústico de manivela. Gabinete em mogno maciço impecável. Acompanha conjunto de discos originais de época.',
+        preco: 12000.00,
+        imagem: 'static/images/vitrola.png',
+        status: 'DISPONIVEL'
+      },
+      {
+        id: 3,
+        nome: 'Luneta Astronômica em Latão',
+        descricao: 'Telescópio refrator do início do século XX montado em tripé de madeira nobre. Lentes limpas e foco suave, ideal para decoração ou uso básico.',
+        preco: 3200.00,
+        imagem: 'static/images/luneta.png',
+        status: 'DISPONIVEL'
+      }
+    ];
+
+    /* Estado da aplicação */
+    let pecas = [];
+    let adminToken = sessionStorage.getItem('adminToken') || null;
+
+    /* ============================================
+       RENDERIZAÇÃO DO CATÁLOGO
+       ============================================ */
+    function formatarPreco(valor) {
+      return 'R$ ' + parseFloat(valor).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function carregarCatalogo() {
+      fetch('/api/pecas')
+        .then(function(res) { 
+          if (!res.ok) throw new Error('Servidor não respondeu corretamente');
+          return res.json(); 
+        })
+        .then(function(data) {
+          pecas = data;
+          renderCatalogo();
+        })
+        .catch(function(err) { 
+          console.warn('⚠️ Fallback para MOCK: Backend não detectado.');
+          pecas = JSON.parse(JSON.stringify(MOCK_PECAS));
+          renderCatalogo();
+        });
+    }
+
+    function renderCatalogo() {
+      const grid = document.getElementById('catalogo-grid');
+      grid.innerHTML = '';
+
+      pecas.forEach(function(peca) {
+        const isVendido = peca.status === 'VENDIDO';
+        const card = document.createElement('article');
+        card.className = 'card' + (isVendido ? ' card--vendido' : '');
+        card.setAttribute('role', 'listitem');
+        card.innerHTML =
+          '<div class="card__img-wrap">' +
+            '<img class="card__img" src="' + peca.imagem + '" alt="Foto de ' + peca.nome + '" loading="lazy" width="400" height="300">' +
+            '<span class="card__badge card__badge--' + (isVendido ? 'vendido' : 'disponivel') + '">' +
+              (isVendido ? 'Vendido' : 'Disponível') +
+            '</span>' +
+          '</div>' +
+          '<div class="card__body">' +
+            '<h3 class="card__nome">' + peca.nome + '</h3>' +
+            '<p class="card__desc">' + (peca.descricao || '') + '</p>' +
+            '<div class="card__footer">' +
+              '<span class="card__preco">' + formatarPreco(peca.preco) + '</span>' +
+              '<button class="btn' + (isVendido ? ' btn--disabled' : '') + '" ' +
+                'id="btn-interesse-' + peca.id + '" ' +
+                (isVendido ? 'disabled aria-disabled="true"' : '') + ' ' +
+                'data-peca-id="' + peca.id + '" ' +
+                'type="button" ' +
+                'aria-label="Tenho interesse em ' + peca.nome + '">' +
+                '<svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>' +
+                'Tenho Interesse' +
+              '</button>' +
+            '</div>' +
+          '</div>';
+
+        grid.appendChild(card);
+      });
+
+      document.querySelectorAll('.btn[data-peca-id]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var pecaId = parseInt(this.getAttribute('data-peca-id'));
+          abrirModalInteresse(pecaId);
+        });
+      });
+    }
+
+    /* ============================================
+       MODAL DE INTERESSE
+       ============================================ */
+    var modalOverlay = document.getElementById('modal-interesse');
+    var formContainer = document.getElementById('form-container');
+    var sucessoContainer = document.getElementById('sucesso-container');
+    var form = document.getElementById('form-interesse');
+
+    function abrirModalInteresse(pecaId) {
+      var peca = pecas.find(function(p) { return p.id === pecaId; });
+      if (!peca || peca.status === 'VENDIDO') return;
+
+      document.getElementById('form-peca-id').value = pecaId;
+      document.getElementById('modal-peca-nome').textContent = peca.nome;
+
+      form.reset();
+      limparErros();
+      formContainer.classList.remove('hidden');
+      sucessoContainer.classList.add('hidden');
+
+      modalOverlay.classList.add('modal-overlay--active');
+      document.body.style.overflow = 'hidden';
+
+      setTimeout(function() { document.getElementById('form-nome').focus(); }, 350);
+    }
+
+    function fecharModal(overlay) {
+      overlay.classList.remove('modal-overlay--active');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('btn-modal-fechar').addEventListener('click', function() { fecharModal(modalOverlay); });
+    modalOverlay.addEventListener('click', function(e) { if (e.target === modalOverlay) fecharModal(modalOverlay); });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        if (modalOverlay.classList.contains('modal-overlay--active')) fecharModal(modalOverlay);
+        if (document.getElementById('modal-admin-login').classList.contains('modal-overlay--active')) fecharModal(document.getElementById('modal-admin-login'));
+        if (document.getElementById('modal-agendamento').classList.contains('modal-overlay--active')) fecharModal(document.getElementById('modal-agendamento'));
+      }
+    });
+
+    /* ============================================
+       MODAL DE AGENDAMENTO
+       ============================================ */
+    var modalAgendamentoOverlay = document.getElementById('modal-agendamento');
+    document.getElementById('btn-abrir-agendamento').addEventListener('click', function() {
+      modalAgendamentoOverlay.classList.add('modal-overlay--active');
+      document.body.style.overflow = 'hidden';
+    });
+    document.getElementById('btn-modal-agendamento-fechar').addEventListener('click', function() {
+      fecharModal(modalAgendamentoOverlay);
+    });
+    modalAgendamentoOverlay.addEventListener('click', function(e) {
+      if (e.target === modalAgendamentoOverlay) fecharModal(modalAgendamentoOverlay);
+    });
+
+    /* ============================================
+       VALIDAÇÃO E ENVIO DE LEAD
+       ============================================ */
+    function limparErros() {
+      document.querySelectorAll('.form__group--error').forEach(function(el) { el.classList.remove('form__group--error'); });
+    }
+
+    function validarFormulario() {
+      var valido = true;
+      limparErros();
+
+      var nome = document.getElementById('form-nome').value.trim();
+      var whatsapp = document.getElementById('form-whatsapp').value.trim();
+
+      if (!nome) {
+        document.getElementById('group-nome').classList.add('form__group--error');
+        valido = false;
+      }
+
+      if (!/^\d{10,11}$/.test(whatsapp)) {
+        document.getElementById('group-whatsapp').classList.add('form__group--error');
+        valido = false;
+      }
+      return valido;
+    }
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (!validarFormulario()) return;
+
+      var btnSubmit = this.querySelector('button[type="submit"]');
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = 'Enviando...';
+
+      var payload = {
+        peca_id: parseInt(document.getElementById('form-peca-id').value),
+        nome: document.getElementById('form-nome').value.trim(),
+        whatsapp: document.getElementById('form-whatsapp').value.trim(),
+        mensagem: document.getElementById('form-mensagem').value.trim() || null
+      };
+
+      fetch('/api/interessar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        if (data.sucesso) {
+          formContainer.classList.add('hidden');
+          sucessoContainer.classList.remove('hidden');
+          setTimeout(function() { fecharModal(modalOverlay); }, 3000);
+        } else {
+          alert(data.mensagem || 'Erro ao registrar interesse.');
+        }
+      })
+      .catch(function(err) {
+        alert('Erro de rede.');
+        console.error(err);
+      })
+      .finally(function() {
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = 'Registrar Interesse';
+      });
+    });
+
+    /* ============================================
+       PAINEL ADMIN E LOGIN
+       ============================================ */
+    var adminLoginOverlay = document.getElementById('modal-admin-login');
+    var adminPanel = document.getElementById('admin-panel');
+    var catalogoSection = document.getElementById('catalogo-section');
+    var localizacaoSection = document.getElementById('localizacao-section');
+
+    document.getElementById('btn-admin-toggle').addEventListener('click', function() {
+      if (adminToken) {
+        carregarAdmin();
+      } else {
+        adminLoginOverlay.classList.add('modal-overlay--active');
+        document.body.style.overflow = 'hidden';
+        setTimeout(function() { document.getElementById('admin-token-input').focus(); }, 350);
+      }
+    });
+
+    document.getElementById('btn-admin-login-fechar').addEventListener('click', function() { fecharModal(adminLoginOverlay); });
+    adminLoginOverlay.addEventListener('click', function(e) { if (e.target === adminLoginOverlay) fecharModal(adminLoginOverlay); });
+
+    document.getElementById('form-admin-login').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var token = document.getElementById('admin-token-input').value.trim();
+      
+      // Validação preliminar fazendo fetch na rota admin
+      fetch('/api/admin/pecas', { headers: { 'X-Admin-Token': token } })
+      .then(function(res) {
+        if (res.ok) {
+          adminToken = token;
+          sessionStorage.setItem('adminToken', token);
+          fecharModal(adminLoginOverlay);
+          document.getElementById('group-admin-token').classList.remove('form__group--error');
+          return res.json();
+        } else {
+          document.getElementById('group-admin-token').classList.add('form__group--error');
+          throw new Error('Token inválido');
+        }
+      })
+      .then(function(adminPecas) {
+        mostrarAdmin();
+        renderAdminPecas(adminPecas);
+      })
+      .catch(function(err) { console.error(err); });
+    });
+
+    function carregarAdmin() {
+      fetch('/api/admin/pecas', { headers: { 'X-Admin-Token': adminToken } })
+      .then(function(res) {
+        if (!res.ok) {
+          adminToken = null;
+          sessionStorage.removeItem('adminToken');
+          throw new Error('Sessão expirada');
+        }
+        return res.json();
+      })
+      .then(function(adminPecas) {
+        mostrarAdmin();
+        renderAdminPecas(adminPecas);
+      })
+      .catch(function(err) {
+        console.error(err);
+        adminLoginOverlay.classList.add('modal-overlay--active');
+      });
+    }
+
+    function mostrarAdmin() {
+      catalogoSection.classList.add('hidden');
+      localizacaoSection.classList.add('hidden');
+      document.querySelector('.header').classList.add('hidden');
+      document.querySelector('.footer').classList.add('hidden');
+      adminPanel.classList.add('admin-panel--active');
+    }
+
+    document.getElementById('btn-admin-voltar').addEventListener('click', function() {
+      adminPanel.classList.remove('admin-panel--active');
+      catalogoSection.classList.remove('hidden');
+      localizacaoSection.classList.remove('hidden');
+      document.querySelector('.header').classList.remove('hidden');
+      document.querySelector('.footer').classList.remove('hidden');
+      carregarCatalogo(); // Atualiza caso algo tenha sido vendido
+    });
+
+    function renderAdminPecas(adminPecas) {
+      var container = document.getElementById('admin-pecas-list');
+      container.innerHTML = '';
+
+      adminPecas.forEach(function(peca) {
+        var isVendido = peca.status === 'VENDIDO';
+        var div = document.createElement('div');
+        div.className = 'admin__peca';
+
+        var leadsHTML = '';
+        if (!peca.leads || peca.leads.length === 0) {
+          leadsHTML = '<p class="admin__no-leads">Nenhum lead registrado para esta peça.</p>';
+        } else {
+          peca.leads.forEach(function(lead) {
+            leadsHTML +=
+              '<div class="admin__lead">' +
+                '<div><span class="admin__lead-label">Nome</span><br><span class="admin__lead-value">' + lead.nome + '</span></div>' +
+                '<div><span class="admin__lead-label">WhatsApp</span><br><span class="admin__lead-value">' + lead.whatsapp + '</span></div>' +
+                (lead.mensagem ? '<div class="admin__lead-msg">"' + lead.mensagem + '"</div>' : '') +
+              '</div>';
+          });
+        }
+
+        var btnClass = isVendido ? 'admin__status-btn--vendido' : 'admin__status-btn--disponivel';
+        var btnLabel = isVendido ? 'Marcar Disponível' : 'Marcar Vendido';
+
+        div.innerHTML =
+          '<div class="admin__peca-header">' +
+            '<h3 class="admin__peca-nome">' + peca.nome + ' — ' + formatarPreco(peca.preco) + '</h3>' +
+            '<button class="admin__status-btn ' + btnClass + '" data-peca-id="' + peca.id + '" type="button">' + btnLabel + '</button>' +
+          '</div>' +
+          '<div>' + leadsHTML + '</div>';
+
+        container.appendChild(div);
+      });
+
+      container.querySelectorAll('.admin__status-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var pecaId = parseInt(this.getAttribute('data-peca-id'));
+          var novoStatus = this.classList.contains('admin__status-btn--vendido') ? 'DISPONIVEL' : 'VENDIDO';
+          
+          fetch('/api/admin/pecas/' + pecaId, {
+            method: 'PUT',
+            headers: { 
+              'Content-Type': 'application/json',
+              'X-Admin-Token': adminToken 
+            },
+            body: JSON.stringify({ status: novoStatus })
+          })
+          .then(function(res) { return res.json(); })
+          .then(function(data) {
+            if (data.sucesso) carregarAdmin();
+            else alert(data.mensagem);
+          });
+        });
+      });
+    }
+
+    /* ============================================
+       EXPORTAR CSV
+       ============================================ */
+    document.getElementById('btn-export-csv').addEventListener('click', function() {
+      if (!adminToken) return;
+      
+      fetch('/api/admin/export/csv', { headers: { 'X-Admin-Token': adminToken } })
+      .then(function(res) {
+        if (!res.ok) throw new Error('Erro na exportação');
+        return res.blob();
+      })
+      .then(function(blob) {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'leads_antiquario_' + new Date().toISOString().slice(0, 10) + '.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      })
+      .catch(function(err) {
+        alert('Falha ao exportar CSV.');
+      });
+    });
+
+    /* ============================================
+       AGENDAMENTO DE VISITAS
+       ============================================ */
+    var formAgendar = document.getElementById('form-agendar');
+    
+    function validarAgendamento() {
+      var valido = true;
+      document.getElementById('group-agendar-nome').classList.remove('form__group--error');
+      document.getElementById('group-agendar-whatsapp').classList.remove('form__group--error');
+      document.getElementById('group-agendar-data').classList.remove('form__group--error');
+      document.getElementById('group-agendar-hora').classList.remove('form__group--error');
+
+      var nome = document.getElementById('form-agendar-nome').value.trim();
+      var whatsapp = document.getElementById('form-agendar-whatsapp').value.trim();
+      var dataStr = document.getElementById('form-agendar-data').value;
+      var horaStr = document.getElementById('form-agendar-hora').value;
+
+      if (!nome) { document.getElementById('group-agendar-nome').classList.add('form__group--error'); valido = false; }
+      if (!/^\d{10,11}$/.test(whatsapp)) { document.getElementById('group-agendar-whatsapp').classList.add('form__group--error'); valido = false; }
+      
+      if (!dataStr) { document.getElementById('group-agendar-data').classList.add('form__group--error'); valido = false; }
+      else {
+        var dataVal = new Date(dataStr + 'T00:00:00');
+        if (dataVal.getDay() === 0) { document.getElementById('group-agendar-data').classList.add('form__group--error'); valido = false; }
+      }
+      
+      if (!horaStr) { document.getElementById('group-agendar-hora').classList.add('form__group--error'); valido = false; }
+      else {
+        var hora = parseInt(horaStr.split(':')[0]);
+        if (hora < 8 || hora >= 18) { document.getElementById('group-agendar-hora').classList.add('form__group--error'); valido = false; }
+      }
+
+      return valido;
+    }
+
+    formAgendar.addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (!validarAgendamento()) return;
+
+      var btnSubmit = this.querySelector('button[type="submit"]');
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = 'Enviando...';
+
+      var payload = {
+        nome: document.getElementById('form-agendar-nome').value.trim(),
+        whatsapp: document.getElementById('form-agendar-whatsapp').value.trim(),
+        data_visita: document.getElementById('form-agendar-data').value,
+        hora_visita: document.getElementById('form-agendar-hora').value
+      };
+
+      fetch('/api/agendar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        if (data.sucesso) {
+          formAgendar.classList.add('hidden');
+          document.getElementById('sucesso-agendamento-container').classList.remove('hidden');
+          setTimeout(function() {
+            formAgendar.reset();
+            formAgendar.classList.remove('hidden');
+            document.getElementById('sucesso-agendamento-container').classList.add('hidden');
+          }, 5000);
+        } else {
+          alert(data.mensagem || 'Erro ao agendar visita.');
+        }
+      })
+      .catch(function(err) {
+        alert('Erro de rede.');
+      })
+      .finally(function() {
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = 'Confirmar Agendamento';
+      });
+    });
+
+    /* ============================================
+       INIT
+       ============================================ */
+    carregarCatalogo();
+  </script>
+</body>
+</html>
